@@ -36,24 +36,18 @@
 -- Safe to run more than once. Run 0073 first, though either order works.
 
 -- ── Who is an admin ─────────────────────────────────────────────────────────
--- A function, not a repeated subquery: it is referenced by a dozen policies
--- below, and security definer lets it read profiles.role while profiles is
--- itself locked down, without each policy needing its own read path.
-create or replace function public.is_admin()
-returns boolean
-language sql
-stable
-security definer
-set search_path = public
-as $$
-  select exists (
-    select 1 from public.profiles p
-    where p.id = auth.uid() and p.role = 'admin'
-  );
-$$;
-
-revoke all on function public.is_admin() from public;
-grant execute on function public.is_admin() to anon, authenticated;
+-- ⚠️ THIS BLOCK WAS WRONG AND IS CORRECTED BY 0075. It is left here, inert,
+-- because the mistake is worth being able to find.
+--
+-- It did `create or replace function public.is_admin()` with
+-- `role = 'admin'`, written as though defining a new helper. is_admin() had
+-- existed since 0001, and 0064 had already settled it as
+-- `role in ('admin', 'crush_admin')`. "create or replace" does not warn you
+-- that something was there, so this silently revoked every crush_admin's
+-- access — in 0002's policies and 0073's too, not just this file's.
+--
+-- If you are applying these in order, run 0075 straight after this file.
+-- The definition now lives there and nowhere else.
 
 -- ── profiles ────────────────────────────────────────────────────────────────
 -- Read and update your own row; admins see and manage all. No INSERT policy:

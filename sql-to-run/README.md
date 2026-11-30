@@ -14,8 +14,24 @@ Only `flyer_records` and `listing_flyers` are protected today.
    **New query**.
 2. Paste the whole of `1-run-first-0073.sql`. Press **Run**.
 3. New query. Paste the whole of `2-run-second-0074.sql`. Press **Run**.
+4. New query. Paste the whole of `4-run-now-0075-FIX.sql`. Press **Run**.
 
-Both are safe to run twice, so if you lose your place, just run them again.
+### Why there is a 0075
+
+`0074` opened with `create or replace function public.is_admin()`, written as
+though it were defining a new helper. It was not — `is_admin()` has existed
+since `0001`, and `0064` had already settled its definition as
+`role in ('admin', 'crush_admin')`. `create or replace` gives no warning that
+something was already there, so `0074` silently narrowed it to `'admin'` and
+revoked every `crush_admin`'s access, including through policies written long
+before any of this.
+
+`0075` restores `0064`'s definition exactly. Run it whether or not you think
+it affected you; it ends with a count of which roles your accounts actually
+have, which is the only way to know.
+
+All of these are safe to run twice, so if you lose your place, just run them
+again.
 
 ## Why two files
 
