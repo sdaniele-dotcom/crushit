@@ -42,17 +42,19 @@ Run both.
 
 Two things, both quick.
 
-**1. Confirm the hole is closed.** In a terminal:
+**1. Confirm the lockdown took.** Open `3-check-it-worked.sql`, paste it into
+the SQL editor and Run. You want `rls_enabled = true` on every row.
+`policies = 0` is fine and often correct — RLS on with no policy means
+"nothing but the service role reaches this", which is the intent for
+personal data.
 
-```
-curl -s -o /dev/null -w "%{http_code}\n" -X PATCH \
-  -H "apikey: YOUR_ANON_KEY" -H "Authorization: Bearer YOUR_ANON_KEY" \
-  -H "Content-Type: application/json" --data '{}' \
-  "https://YOUR-PROJECT.supabase.co/rest/v1/profiles?id=eq.00000000-0000-4000-8000-000000000000"
-```
-
-You want **401**. If it still says **204**, the migration did not take.
-(The `id` matches no row, so this writes nothing either way.)
+> An earlier version of this file told you to curl the REST API and look for
+> a `401`. **Ignore that — the check was wrong.** With RLS on and no matching
+> policy an UPDATE does not fail; the rows are just invisible to it, so it
+> reports 0 rows changed and returns `204`. That is the identical response you
+> get when RLS is *off* and your filter matched nothing, so the check could
+> never tell the two apart. `pg_class` is the authority, which is what the
+> SQL file asks.
 
 **2. Smoke-test the app**, because `0074` is the riskier of the two — it adds
 real policies rather than just switching RLS on, and a wrong policy locks
