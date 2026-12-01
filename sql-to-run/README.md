@@ -15,6 +15,12 @@ Only `flyer_records` and `listing_flyers` are protected today.
 2. Paste the whole of `1-run-first-0073.sql`. Press **Run**.
 3. New query. Paste the whole of `2-run-second-0074.sql`. Press **Run**.
 4. New query. Paste the whole of `4-run-now-0075-FIX.sql`. Press **Run**.
+5. New query. Paste the whole of `5-run-now-0076-hoa.sql`. Press **Run**.
+
+`0076` is unrelated to the lockdown — it adds an HOA column to `listing_flyers`
+so the pricing runner can price condos with their real dues instead of zero.
+It adds a nullable column and nothing else, so it cannot break anything that
+is working today.
 
 ### Why there is a 0075
 
