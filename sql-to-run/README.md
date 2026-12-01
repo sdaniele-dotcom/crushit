@@ -17,10 +17,20 @@ Only `flyer_records` and `listing_flyers` are protected today.
 4. New query. Paste the whole of `4-run-now-0075-FIX.sql`. Press **Run**.
 5. New query. Paste the whole of `5-run-now-0076-hoa.sql`. Press **Run**.
 
-`0076` is unrelated to the lockdown — it adds an HOA column to `listing_flyers`
-so the pricing runner can price condos with their real dues instead of zero.
-It adds a nullable column and nothing else, so it cannot break anything that
-is working today.
+6. New query. Paste the whole of `6-run-now-0077-unit-counts.sql`. Press **Run**.
+
+`0076` and `0077` are unrelated to the lockdown; they are about flyer accuracy.
+
+`0076` adds an HOA column to `listing_flyers` so the pricing runner can price
+condos with their real dues instead of zero. One nullable column, nothing else.
+
+`0077` repairs unit counts that are really association sizes. A CRMLS condo
+export counts the units in the building, and the CSV parser stored that as the
+property's unit count — 700 E Ocean Blvd came through as 203 units. The flyer
+prints "N units" in place of beds and baths whenever that is above 1, so flyers
+already generated for CSV-uploaded condos are wrong on their face. This sets
+those back to NULL and prints a summary of what is left. The parser is fixed
+too, so new uploads do not reintroduce it.
 
 ### Why there is a 0075
 
