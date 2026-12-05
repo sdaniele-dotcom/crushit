@@ -30,18 +30,25 @@ export const site = {
   legalEntity: "Crush Mortgage Corp",
   loanOfficer: "Shannon Daniele",
   title: "Loan Officer",
-  nmls: "2332050", // Shannon Daniele (individual MLO)
-  companyNmls: "169136",
+  /**
+   * WHICH NUMBER IS WHOSE. 169136 is Shannon Daniele's individual MLO
+   * licence; 2332050 is Crush Mortgage Corp's company licence. They were
+   * the other way round here until Shannon corrected it, which is worth
+   * recording because the two are easy to swap and nothing in the code
+   * can tell them apart — both are seven-digit NMLS IDs, and a disclosure
+   * naming the wrong one still renders perfectly.
+   */
+  nmls: "169136", // Shannon Daniele (individual MLO)
+  companyNmls: "2332050", // Crush Mortgage Corp (company)
   /**
    * The California broker licence. This site carried no DRE number at all
    * while whatsapayment.com printed one on every page — the same entity,
    * disclosed two different ways. Both numbers come from the What's a
    * Payment brand guide (v1, November 2026).
    *
-   * ▶ UNVERIFIED AGAINST THE REGISTRY. Nobody has checked 169136 or
-   *   02142680 against NMLS Consumer Access or the DRE licence lookup. They
-   *   are consistent across both sites now, which is not the same as being
-   *   right. Confirm them before any print run.
+   * ▶ UNVERIFIED AGAINST THE REGISTRY. Nobody has checked 02142680 against
+   *   the DRE licence lookup. It is consistent across both sites, which is
+   *   not the same as being right. Confirm it before any print run.
    */
   dreLicense: "02142680",
   caLicenseLine:

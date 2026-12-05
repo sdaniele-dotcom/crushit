@@ -171,7 +171,9 @@ export const TERMS: TermsSection[] = [
   {
     heading: "12. Reaching us",
     body: [
-      "Crush Mortgage, 3750 Schaufele Ave, Suite 270A, Long Beach, CA 90808. NMLS #169136. Equal Housing Lender.",
+      // The COMPANY licence — this clause names the entity you are
+      // contracting with, not the loan officer. Shannon's own is 169136.
+      "Crush Mortgage, 3750 Schaufele Ave, Suite 270A, Long Beach, CA 90808. NMLS #2332050. Equal Housing Lender.",
       "Questions, permission withdrawals and data requests: info@crushmortgage.com.",
     ],
   },

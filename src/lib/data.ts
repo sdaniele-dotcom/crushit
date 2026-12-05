@@ -680,7 +680,9 @@ export const team: TeamMember[] = [
   {
     name: "Shannon Daniele",
     role: "Loan Officer",
-    nmls: "2332050",
+    // Shannon's INDIVIDUAL MLO licence. The company's is 2332050, in
+    // site.companyNmls — a team card names the person, not the entity.
+    nmls: "169136",
     // Shannon's DIRECT line. The main office is site.phone, (562) 317-6112.
     phone: "(562) 256-5779",
     email: "sdaniele@crushmortgage.com",
